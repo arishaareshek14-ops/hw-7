@@ -1,0 +1,122 @@
+/* Box model - controls spacing and element size */
+* {
+    margin: 10px; /* outer space */
+    padding: 20px; /* inner space */
+    box-sizing: border-box; /* includes padding/border in size */
+    font-family: Comic Sans MS;
+}
+
+/* Selectors (#id) - targets element by ID */
+#main-header {
+    background: yellow;
+    position: sticky; /* ✔ Positioning - sticks to top when scrolling */
+    top: 0;
+    border: 5px dashed red;
+}
+
+/* Selectors (.class) - targets class */
+.logo {
+    color: purple;
+    transform: rotate(10deg);
+}
+
+/* Flexbox - layout system (used incorrectly here) */
+nav ul {
+    display: flex;
+    justify-content: space-between; /* spreads items unevenly */
+    align-items: flex-end; /* misaligned vertically */
+    flex-wrap: wrap;
+}
+
+/* Selectors (element) */
+nav ul li {
+    list-style: none;
+}
+
+/* Selectors (combined) */
+nav ul li a {
+    color: green;
+    text-decoration: none;
+}
+
+/* Pseudo-class - changes style on hover */
+nav ul li a:hover {
+    color: red;
+    background: black;
+}
+
+/* Positioning (relative) - base for absolute children */
+.hero {
+    background: linear-gradient(to right, pink, blue);
+    position: relative;
+}
+
+/* Pseudo-element - adds extra content */
+.hero::before {
+    content: "!!!";
+    position: absolute; /* positioned relative to .hero */
+    top: -10px;
+    left: 50%;
+}
+
+/* Positioning (absolute) - removed from normal flow */
+.about {
+    background: orange;
+    position: absolute;
+    right: 0;
+}
+
+/* Flexbox */
+.services {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+/* Float - pushes element to the side */
+.box {
+    background: lime;
+    width: 100px;
+    height: 100px;
+    float: left;
+}
+
+/* Pseudo-class (nth-child) - styles specific item */
+.box:nth-child(2) {
+    background: red;
+    transform: scale(1.5);
+}
+
+/* Positioning (fixed) - stays on screen */
+footer {
+    background: black;
+    color: white;
+    position: fixed;
+    bottom: 0;
+    width: 50%;
+}
+
+/* Positioning (fixed) */
+.floating {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    background: cyan;
+}
+
+/* Media Queries - changes layout on small screens */
+@media (max-width: 600px) {
+    body {
+        background: black;
+        color: white;
+    }
+
+    .services {
+        flex-direction: column;
+    }
+
+    .box {
+        width: 200px;
+        height: 50px;
+    }
+}
